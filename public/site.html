@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo site</title>
+<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="site">
+<div class="demo-banner"><span id="banner">Demo — not this business's live website. Calls are reenactments with synthetic callers.</span><nav class="demo-tabs" id="demoTabs" aria-label="Demo"></nav></div>
+<nav class="site-nav"><div class="wrap">
+  <div class="logo-word display" id="bizName"></div>
+  <a href="#menu" id="navMenu" hidden>Menu</a><a href="#visit" id="navVisit" hidden>Visit</a>
+  <button type="button" id="pageLang" hidden>Español</button>
+  <button class="primary" id="navCall">Call us</button>
+</div></nav>
+<main id="page"><div id="heroCall"></div><div id="heroChat"></div></main>
+
+<!-- Browser call -->
+<div class="modal-back" id="callModal" role="dialog" aria-modal="true" aria-label="Call"><div class="stage"><div class="callbox">
+  <div class="who"><div class="name" id="callName"></div><div class="status" id="callStatus" role="status">Connecting…</div></div>
+  <div class="orb" id="orb" aria-hidden="true"><i></i></div>
+  <div class="notice" id="callNotice" hidden></div>
+  <div class="keys" id="consentKeys" hidden>
+    <button class="go" id="btnContinue">Continue</button>
+    <button id="btnZero">0 · Leave a message for a person</button>
+  </div>
+  <div class="lines" id="callLines" hidden></div>
+  <div class="try" id="tryLines" hidden></div>
+  <form class="row" id="callTypeForm" hidden><input id="callTypeInput" placeholder="Or type here" aria-label="Type instead of speaking"><button>Send</button></form>
+  <div class="mic" id="micRow" hidden><span class="mic-dot" id="micDot"></span><span id="micText">Mic off</span><button type="button" id="btnLang" hidden>Lang: EN</button><button type="button" id="btnMute" hidden>Mute</button></div>
+  <select id="micSelect" class="mic-pick" aria-label="Microphone" hidden></select>
+  <form id="msgForm" hidden style="display:flex;flex-direction:column;gap:10px">
+    <p class="small">This goes straight to a person. AI does not read it.</p>
+    <input id="msgName" placeholder="Your name" aria-label="Your name">
+    <input id="msgPhone" placeholder="Callback number, like 301-555-0142" aria-label="Callback number">
+    <textarea id="msgBody" rows="3" placeholder="Your message" aria-label="Your message"></textarea>
+    <button class="go">Send message</button>
+  </form>
+  <button class="hang" id="btnHang">Hang up</button>
+</div>
+<aside class="side">
+  <section class="side-card"><header><h3>Caller's phone</h3><span class="small muted" id="sideNumber"></span></header><div class="side-texts" id="sideTexts"></div><div class="small muted">Simulated texts. Nothing is really sent.</div></section>
+  <section class="side-card"><header><h3 id="sideStandTitle">Host stand</h3><a id="sideDash" target="_blank" class="small">Open dashboard</a></header><div id="sideTickets"></div></section>
+</aside>
+</div></div>
+
+<!-- Web chat -->
+<button class="chat-fab" id="chatFab">Chat with us</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head"><div><b id="chatTitle">Chat</b><small>AI assistant, answers right away</small></div><button id="chatClose" aria-label="Close chat">Close</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <form class="chat-foot" id="chatForm"><input id="chatInput" placeholder="Type a message" aria-label="Message" disabled><button class="primary" disabled id="chatSend">Send</button></form>
+</div>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

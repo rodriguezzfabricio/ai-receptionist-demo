@@ -1,0 +1,108 @@
+{
+  "id": "casa-verde",
+  "kind": "restaurant",
+  "name": "La Casa Verde Bistro",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "_source": "Synthetic walk-in restaurant demo profile for J&R Technology. Zero real business info or live phone numbers.",
+  "city": "Rockville, MD (demo)",
+  "address": "1420 Demo Main St, Rockville, MD (synthetic demo)",
+  "service_area": "TBD",
+  "services": "Dine-in, takeout, family trays, and patio seating",
+  "menu_highlights": "Lomo saltado (wood-fired beef strips with onion, tomato and fries), beef and cheese empanadas, grilled salmon with seasonal vegetables, vegetarian bowls with avocado and roasted vegetables, and house tres leches cake",
+  "specials": "Chef's ceviche on Fridays and Saturdays, and a family tray of the week for takeout",
+  "good_to_know": "Vegetarian dishes available. High chairs available. Patio seating is weather permitting. Groups over 20 should talk to the manager.",
+  "parking": "Free lot behind the building plus street parking on Demo Main St",
+  "order_url": "https://demo-order.example.com/la-casa-verde",
+  "prices": "TBD",
+  "hours": "Tue-Thu 11:00 AM - 9:00 PM, Fri-Sat 11:00 AM - 10:00 PM, Sun 11:00 AM - 8:00 PM, Closed Monday",
+  "calendar": {
+    "demo_placeholder": true,
+    "_note": "Generic demo calendar; table reservations go to the host stand as requests (never auto-confirmed).",
+    "timezone": "America/New_York",
+    "open_days": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "open_time": "11:00",
+    "close_time": "21:00",
+    "estimate_visit_minutes": 60
+  },
+  "followup": {
+    "demo_placeholder": true,
+    "_note": "Restaurant demos focus on live call answering, order links, and host-stand requests.",
+    "days_after_estimate": 3
+  },
+  "site": {
+    "_note": "Website wording and photos only. The assistant never reads this block, so keep facts in the fields above.",
+    "theme": "green",
+    "hero": "/img/room.jpg",
+    "side": "/img/table.jpg",
+    "tagline": "Wood fire, lime, and room for everyone.",
+    "intro": "A neighborhood kitchen in Rockville. Come for the lomo saltado, stay for the tres leches.",
+    "dishes": [
+      {
+        "name": "Lomo saltado",
+        "desc": "Wood-fired beef strips, onion, tomato and fries",
+        "img": "/img/lomo.jpg"
+      },
+      {
+        "name": "Empanadas",
+        "desc": "Beef, or cheese",
+        "img": "/img/empanadas.jpg"
+      },
+      {
+        "name": "Grilled salmon",
+        "desc": "With seasonal vegetables",
+        "img": "/img/salmon.jpg"
+      },
+      {
+        "name": "Vegetarian bowl",
+        "desc": "Avocado and roasted vegetables",
+        "img": "/img/bowl.jpg"
+      },
+      {
+        "name": "Tres leches",
+        "desc": "Made in house",
+        "img": "/img/tres-leches.jpg"
+      }
+    ],
+    "special_img": "/img/ceviche.jpg",
+    "es": {
+      "tagline": "Leña, limón y mesa para todos.",
+      "intro": "Una cocina de barrio en Rockville. Ven por el lomo saltado y quédate por el tres leches.",
+      "dishes": [
+        [
+          "Lomo saltado",
+          "Tiras de res a la leña, cebolla, tomate y papas fritas"
+        ],
+        [
+          "Empanadas",
+          "De carne o de queso"
+        ],
+        [
+          "Salmón a la parrilla",
+          "Con verduras de temporada"
+        ],
+        [
+          "Bowl vegetariano",
+          "Aguacate y verduras asadas"
+        ],
+        [
+          "Tres leches",
+          "Hecho en casa"
+        ]
+      ],
+      "specials": "Ceviche del chef los viernes y sábados, y una bandeja familiar de la semana para llevar",
+      "parking": "Estacionamiento gratis detrás del edificio y en la calle Demo Main St",
+      "services": "Comer aquí, para llevar, bandejas familiares y terraza",
+      "good_to_know": "Hay platos vegetarianos y sillas altas. La terraza depende del clima. Para grupos de más de 20, hable con el gerente."
+    }
+  }
+}

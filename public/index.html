@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J&amp;R receptionist demos</title>
+<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/dash.css">
+</head>
+<body>
+<div class="demo-banner"><span>J&amp;R demos run on this computer. Callers are made up and texts are simulated.</span></div>
+<main class="launch">
+  <header><h1>Pick a business and call it.</h1><p class="lead">The assistant answers out loud, in English or Spanish. Orders, tables and jobs land on the owner's dashboard while you talk.</p></header>
+  <section class="box" id="list" aria-label="Businesses"></section>
+  <section><h2>Before you walk in</h2><div class="box ready">
+    <div><b>Voice</b><p class="small muted" id="voiceState">Checking…</p><select id="voiceSelect" aria-label="Assistant voice" hidden></select></div>
+    <div><b>Microphone</b><p class="small muted" id="micState">Check that it hears you.</p><div class="meter"><i id="meter"></i></div><select id="micSelect" aria-label="Microphone" hidden></select><button id="micTest">Test my mic</button></div>
+    <div><b>Clean start</b><p class="small muted" id="resetMsg">Clears your test calls and loads a sample day.</p><button id="reset">Reset the demo</button></div>
+  </div></section>
+  <section id="make"><h2 id="formTitle">Make one for a restaurant you're visiting</h2><form class="box newform" id="customForm">
+    <label class="f">Restaurant name<input id="cName" required minlength="2" maxlength="80" placeholder="El Sol Bistro"></label>
+    <label class="f">Hours<input id="cHours" placeholder="Tue-Sun 11:00 AM - 9:00 PM, Closed Monday"></label>
+    <label class="f wide">Menu highlights <input id="cMenu" placeholder="Pupusas, yuca frita, carne asada, horchata"></label>
+    <label class="f">Address<input id="cAddress"></label>
+    <label class="f">Order link<input id="cOrderUrl" type="url" placeholder="https://"></label>
+    <label class="f">Specials<input id="cSpecials" placeholder="Two-for-one pupusas on Tuesdays"></label>
+    <label class="f">Parking<input id="cParking" placeholder="Free lot behind the building"></label>
+    <label class="f wide"><span>Anything else callers ask <small>delivery, allergies, kids, private parties</small></span><textarea id="cKnow" rows="2" maxlength="800"></textarea></label>
+    <fieldset class="themes wide" id="themes"><legend class="small" style="font-weight:600;margin-bottom:8px">Website color</legend></fieldset>
+    <div class="row wide"><button class="primary">Create and open</button><span class="small muted" id="customMsg">Only the name is required. Anything blank, it says the team will confirm.</span></div>
+  </form></section>
+</main>
+<script type="module">
+import { api, esc } from '/js/api.js';
+import { store, toast, icon } from '/js/ui.js';
+const $ = (id) => document.getElementById(id);
+const THEMES = ['brick', 'green', 'navy', 'teal', 'plum', 'charcoal'];
+$('themes').insertAdjacentHTML('beforeend', THEMES.map((t, i) => `<input type="radio" name="theme" value="${t}" class="sw ${t}" style="background:#1b3a5f" aria-label="${t}" ${i ? '' : 'checked'}>`).join(''));
+
+async function renderList() {
+  const list = await api('GET', '/api/businesses'); list.sort((a, b) => (b.kind === 'restaurant') - (a.kind === 'restaurant'));
+  $('list').innerHTML = list.map((b, i) => { const q = encodeURIComponent(b.id); return `<div class="biz-row"><i class="sw ${esc(b.theme || '')}"></i><div><b>${esc(b.name)}</b><span class="muted">${b.kind === 'restaurant' ? 'Restaurant, English and Spanish' : 'Contractor'}</span></div>
+    <div class="row">${b.custom ? `<button class="link" data-edit="${esc(b.id)}">Edit</button>` : ''}<a class="btn" href="/dashboard.html?biz=${q}">Dashboard</a><a class="btn ${i ? '' : 'primary'}" href="/site.html?biz=${q}">Open website</a></div></div>`; }).join('');
+}
+$('list').onclick = async (e) => {
+  const id = e.target.dataset?.edit; if (!id) return;
+  const b = await api('GET', `/api/businesses/${id}`), k = b.known;
+  for (const [el, f] of [['cName', 'name'], ['cHours', 'hours'], ['cMenu', 'menu_highlights'], ['cAddress', 'address'], ['cOrderUrl', 'order_url'], ['cSpecials', 'specials'], ['cParking', 'parking'], ['cKnow', 'good_to_know']]) $(el).value = k[f] || '';
+  document.querySelector(`[name=theme][value="${b.site?.theme || 'brick'}"]`).checked = true;
+  $('formTitle').textContent = `Edit ${b.name}`; $('make').scrollIntoView({ behavior: 'smooth' });
+};
+$('customForm').onsubmit = async (e) => {
+  e.preventDefault(); $('customMsg').textContent = 'Creating…';
+  try {
+    const r = await api('POST', '/api/businesses/custom', { kind: 'restaurant', name: $('cName').value, hours: $('cHours').value, address: $('cAddress').value, specials: $('cSpecials').value, good_to_know: $('cKnow').value, parking: $('cParking').value, menu_highlights: $('cMenu').value, order_url: $('cOrderUrl').value, theme: new FormData(e.target).get('theme') });
+    await api('POST', '/api/admin/sample', { business_id: r.id }); location.href = r.site_url;
+  } catch (err) { $('customMsg').textContent = err.message; }
+};
+$('reset').onclick = async () => {
+  if ($('reset').dataset.sure !== '1') { $('reset').dataset.sure = '1'; $('reset').textContent = 'Yes, clear everything'; $('resetMsg').textContent = 'This removes every call, table and text made so far.'; setTimeout(() => { $('reset').dataset.sure = ''; $('reset').textContent = 'Reset the demo'; }, 6000); return; }
+  await api('POST', '/api/admin/reset', { sample: true }); $('reset').dataset.sure = ''; $('reset').textContent = 'Reset the demo'; $('resetMsg').textContent = 'Clean. A sample day is loaded.'; toast('Demo reset.');
+};
+
+// Mic check: same choice rules as a real call (skips silent virtual devices), and the call reuses the pick.
+const VIRTUAL = /blackhole|virtual|loopback|soundflower|teams|zoom|aggregate|vb-?cable/i;
+let stop = null;
+async function testMic(id) {
+  stop?.(); $('micState').textContent = 'Say something…';
+  const get = (x) => navigator.mediaDevices.getUserMedia({ audio: x ? { deviceId: { exact: x } } : true });
+  try {
+    let s; try { s = await get(id); } catch (e) { if (!id || e.name === 'NotAllowedError') throw e; s = await get(); }
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && !['default', 'communications'].includes(d.deviceId));
+    if (!id && VIRTUAL.test(s.getAudioTracks()[0].label)) { const real = devs.find((d) => d.label && !VIRTUAL.test(d.label)); if (real) { s.getTracks().forEach((t) => t.stop()); s = await get(real.deviceId); } }
+    const cur = s.getAudioTracks()[0].getSettings().deviceId; $('micSelect').hidden = devs.length < 2;
+    $('micSelect').innerHTML = devs.map((d) => `<option value="${esc(d.deviceId)}" ${d.deviceId === cur ? 'selected' : ''}>${esc(d.label || 'Microphone')}</option>`).join('');
+    const ctx = new AudioContext(), an = ctx.createAnalyser(), buf = new Float32Array(1024); an.fftSize = 1024; ctx.createMediaStreamSource(s).connect(an); await ctx.resume();
+    let on = true, heard = false; const t0 = Date.now(); $('micTest').textContent = 'Stop';
+    stop = () => { on = false; stop = null; s.getTracks().forEach((t) => t.stop()); ctx.close(); $('meter').style.width = 0; $('micTest').textContent = 'Test my mic'; };
+    (function tick() { if (!on) return; an.getFloatTimeDomainData(buf); const v = Math.sqrt(buf.reduce((a, x) => a + x * x, 0) / buf.length); $('meter').style.width = `${Math.min(100, v * 600)}%`;
+      if (v > 0.02 && !heard) { heard = true; $('micState').textContent = 'It hears you.'; } else if (!heard && Date.now() - t0 > 5000) $('micState').textContent = 'No sound yet. Pick another mic, or raise input volume in System Settings, Sound.';
+      if (Date.now() - t0 > 30000) return stop(); requestAnimationFrame(tick); })();
+  } catch (e) { $('micState').textContent = e.name === 'NotAllowedError' ? 'The browser is blocking the mic. Click the icon next to the address and allow it.' : `No mic found (${e.message}).`; }
+}
+$('micTest').onclick = () => (stop ? stop() : testMic(store.get('mic')));
+$('micSelect').onchange = () => { store.set('mic', $('micSelect').value); testMic($('micSelect').value); };
+
+await renderList();
+const b = await api('GET', '/api/businesses/casa-verde').catch(() => null), live = b?.live;
+$('voiceState').textContent = live?.enabled ? 'Live voice is ready.' : 'No Gemini key, so calls use the browser voice.';
+if (live?.enabled) { $('voiceSelect').hidden = false; $('voiceSelect').innerHTML = live.voices.map((v) => `<option value="${esc(v.id)}">${esc(v.label)} voice</option>`).join(''); const s = store.get('voice'); $('voiceSelect').value = live.voices.some((v) => v.id === s) ? s : live.voice; $('voiceSelect').onchange = () => store.set('voice', $('voiceSelect').value); }
+</script>
+</body>
+</html>

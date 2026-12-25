@@ -1,0 +1,13 @@
+{
+  "name": "ai-receptionist-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local demo of an AI receptionist for contractors (synthetic data only).",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:mock": "LLM_MODE=mock VOICE_MODE=off node server/index.js",
+    "test": "LLM_MODE=mock node --test \"tests/*.test.js\""
+  }
+}

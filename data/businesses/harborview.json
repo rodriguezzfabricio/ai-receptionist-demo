@@ -1,0 +1,31 @@
+{
+  "id": "harborview",
+  "name": "Harborview Demo Maintenance",
+  "_source": "Fictional business for the demo. TBD fields are left blank on purpose.",
+  "city": "TBD",
+  "address": "TBD",
+  "service_area": "TBD",
+  "services": "TBD",
+  "prices": "TBD",
+  "hours": "TBD",
+  "calendar": {
+    "demo_placeholder": true,
+    "_note": "Generic demo calendar so booking can be shown. Not the business's real hours.",
+    "timezone": "America/New_York",
+    "open_days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "open_time": "08:00",
+    "close_time": "17:00",
+    "estimate_visit_minutes": 60
+  },
+  "followup": {
+    "demo_placeholder": true,
+    "_note": "Generic demo setting, not the owner's real process.",
+    "days_after_estimate": 3
+  }
+}

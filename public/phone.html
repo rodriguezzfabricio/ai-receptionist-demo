@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caller's phone (simulated)</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="demo-banner"><span>Simulated SMS — no carrier connected</span><nav class="demo-tabs" id="demoTabs" aria-label="Demo"></nav></div>
+<div class="phone-page"><div class="phone">
+  <div class="phone-head"><b id="myNumber">Pick a number</b><select id="phoneSelect" aria-label="Caller"></select></div>
+  <div class="phone-body" id="msgs"><p class="muted small" style="text-align:center">No messages yet.</p></div>
+  <form class="phone-foot" id="replyForm">
+    <select id="replyTo"></select>
+    <div class="row"><input id="replyText" placeholder="Text message (try STOP)" aria-label="Text message"><button class="primary">Send</button></div>
+  </form>
+</div></div>
+<script type="module" src="/js/phone.js"></script>
+</body>
+</html>

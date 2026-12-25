@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard (demo)</title>
+<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/dash.css">
+</head>
+<body>
+<div class="demo-banner"><span>Demo dashboard. Callers are made up and texts are simulated.</span><nav class="demo-tabs" id="demoTabs" aria-label="Demo"></nav></div>
+<div class="shell">
+  <nav class="side-nav" aria-label="Dashboard">
+    <div class="biz"><b id="bizTitle"></b><span id="answering">Answering calls</span></div>
+    <div id="navItems" style="display:contents"></div>
+    <div class="bottom"><button class="link" id="who"></button><button id="toolsBtn" aria-expanded="false">Demo controls</button></div>
+  </nav>
+  <main class="main"><header><div><h1 id="viewTitle"></h1><p id="viewSub"></p></div></header><div id="live"></div><div id="view"></div></main>
+</div>
+<div class="tools-pop" id="tools" hidden>
+  <label class="f">Business<select id="bizSelect"></select></label>
+  <div><b>Demo clock</b><p class="small muted" id="clockNow"></p></div>
+  <div class="row"><button data-clock="days">Skip 3 days</button><button data-clock="ten">Go to 10 AM</button><button data-clock="reset">Real time</button></div>
+  <p class="small muted">Texts only go out from 8 AM to 8 PM. Skip 3 days to see a follow-up get written.</p>
+  <p class="small muted" id="models"></p>
+</div>
+<div id="drawer" hidden></div>
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
